@@ -1,0 +1,1 @@
+The s3 scripts need to be changed to allow for executeable.

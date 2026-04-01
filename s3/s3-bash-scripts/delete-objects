@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+echo "== delete objects"
+
+# Exit immediately if a command exits with a non-zero status.
+set -e
+
+if [ -z "$1" ]; then
+  echo "There needs to be a bucket name eg. ./bucket my-bucket-name"
+  exit 1
+fi
+
+BUCKET_NAME=$1
+
+# Requires you to specify which objects to delete
+# aws s3api delete-objects --bucket "$BUCKET_NAME"
+
+# Deletes all objects in the bucket since the recursive flag is used. 
+# This does not delete the bucket itself.
+aws s3 rm "s3://$BUCKET_NAME" --recursive

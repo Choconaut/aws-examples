@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+echo "== sync"
+
+# Exit immediately if a command exits with a non-zero status.
+set -e
+
+# Check for bucket name 
+if [ -z "$1" ]; then
+  echo "There needs to be a bucket name eg. ./bucket my-bucket-name"
+  exit 1
+fi
+
+# Check for filename prefix
+if [ -z "$2" ]; then
+  echo "There needs to be a filename eg. ./sync my-bucket-name my-file-prefix"
+  exit 1
+fi
+
+BUCKET_NAME="$1"
+FILE_NAME_PREFIX="$2"
+
+# where we'll put the objects
+OUTPUT_DIR="/tmp/s3-bash-scripts"
+
+# Clear the output directory if it exists, then create it
+rm -rf "$OUTPUT_DIR"
+
+mkdir -p "$OUTPUT_DIR"
+
+NUM_FILES=$((RANDOM % 6 + 5)) # Random number between 5 and 10
+
+for ((i=1; i<=NUM_FILES; i++)); do
+  FILE_NAME="$OUTPUT_DIR/${FILE_NAME_PREFIX}_$i.txt"
+
+  # Generate random content and write to the file
+    head -c 100 /dev/urandom > "$FILE_NAME"
+done
+
+aws s3 sync "$OUTPUT_DIR" "s3://$BUCKET_NAME/files"
